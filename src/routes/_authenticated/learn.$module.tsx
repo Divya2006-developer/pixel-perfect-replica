@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { CheckCircle2, CircleDashed, FolderKanban, GitBranch, Mic, Search, SearchX, Timer } from "lucide-react";
+import { CheckCircle2, CircleDashed, Search, SearchX } from "lucide-react";
 import { categoriesQuery, modulesQuery } from "@/lib/queries";
 import { accuracy } from "@/lib/insights";
 import { moduleIcon, percent } from "@/lib/hub";
@@ -85,16 +85,6 @@ function ModulePage() {
     return true;
   });
 
-  const shortcuts =
-    moduleSlug === "projects"
-      ? [
-          { to: "/projects", icon: FolderKanban, title: "My project tracker", text: "Plan your own project with tasks and milestones." },
-          { to: "/github-tracker", icon: GitBranch, title: "GitHub publishing tracker", text: "Tick off each step until your project is live." },
-        ]
-      : moduleSlug === "hr"
-        ? [{ to: "/hr-mock", icon: Mic, title: "HR mock interview", text: "Answer questions against the clock and compare with model answers." }]
-        : [{ to: "/quiz", icon: Timer, title: "Timed quiz", text: "Test yourself with a timed quiz and a detailed report." }];
-
   return (
     <div>
       <PageHeader
@@ -115,20 +105,6 @@ function ModulePage() {
           </span>
         </div>
         <Meter value={percent(done, moduleTopics.length)} tone="violet" />
-      </div>
-
-      <div className="mb-4 grid gap-3 sm:grid-cols-2">
-        {shortcuts.map((s) => (
-          <Link key={s.to} to={s.to} className="group flex items-start gap-3 rounded-2xl border bg-card p-4 shadow-card hover:border-ring">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-violet-soft text-violet">
-              <s.icon className="size-4.5" />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold group-hover:text-primary">{s.title}</span>
-              <span className="block text-xs text-muted-foreground">{s.text}</span>
-            </span>
-          </Link>
-        ))}
       </div>
 
       <div className="mb-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">

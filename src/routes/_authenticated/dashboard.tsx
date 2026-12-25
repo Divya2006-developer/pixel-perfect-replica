@@ -13,13 +13,12 @@ import {
   Plus,
   Sparkles,
   Target,
-  Timer,
   Trash2,
   TrendingDown,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable-client";
-import { goalsQuery, modulesQuery, quizAttemptsQuery, settingsQuery } from "@/lib/queries";
+import { goalsQuery, modulesQuery, settingsQuery } from "@/lib/queries";
 import { formatDuration, moduleIcon, percent } from "@/lib/hub";
 import { useHubData } from "@/hooks/use-hub-data";
 import { useUserId } from "@/hooks/use-user";
@@ -52,7 +51,6 @@ function Dashboard() {
   const hub = useHubData();
   const { data: modules } = useQuery(modulesQuery());
   const { data: settings } = useQuery(settingsQuery());
-  const { data: attempts } = useQuery(quizAttemptsQuery());
 
   if (hub.error) return <ErrorBlock error={hub.error} onRetry={hub.refetch} />;
   if (hub.isLoading || !hub.topics.data || !hub.progress.data) return <LoadingBlock label="Loading your dashboard" />;
@@ -72,7 +70,6 @@ function Dashboard() {
     .map((p) => topicById.get(p.topic_id))
     .filter((t) => t !== undefined)
     .slice(0, 5);
-  const todayQuiz = attempts?.find((a) => a.mode === "daily" && a.track === "aptitude" && a.quiz_date === hub.today);
   const weak = hub.insights?.weak.slice(0, 4) ?? [];
   const priorities = hub.insights?.priorities ?? [];
 
@@ -94,11 +91,6 @@ function Dashboard() {
                 : "Pick a module below and begin your first topic."}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button asChild className="rounded-full bg-card font-bold text-foreground hover:bg-card/90">
-                <Link to="/quiz">
-                  <Timer /> {todayQuiz?.status === "submitted" ? "See today's quiz report" : todayQuiz ? "Resume today's quiz" : "Take today's quiz"}
-                </Link>
-              </Button>
               {priorities[0] ? (
                 <Button asChild variant="outline" className="rounded-full border-navy-foreground/30 bg-navy-foreground/10 text-navy-foreground hover:bg-navy-foreground/20 hover:text-navy-foreground">
                   <Link to="/topic/$slug" params={{ slug: priorities[0].topic.slug }}>
@@ -132,12 +124,7 @@ function Dashboard() {
           </div>
         </Panel>
         <StatTile icon={CheckCircle2} label="Topics completed" value={`${completed}/${topics.length}`} hint={`${overall}% of all topics`} />
-        <StatTile
-          icon={Timer}
-          label="Today's aptitude quiz"
-          value={todayQuiz?.status === "submitted" ? `${todayQuiz.correct}/${todayQuiz.total}` : todayQuiz ? "In progress" : "Not taken"}
-          hint={todayQuiz?.status === "submitted" ? `${percent(todayQuiz.correct, todayQuiz.total)}% score` : "A new quiz every day"}
-        />
+        <StatTile icon={Flame} label="Study streak" value={`${hub.streak} days`} hint="Days in a row with activity" />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -253,11 +240,7 @@ function Dashboard() {
               </>
             );
             const cls = "group flex items-start gap-3 rounded-2xl border bg-card p-4 shadow-card transition-colors hover:border-ring";
-            return m.slug === "coding" ? (
-              <Link key={m.id} to="/coding" className={cls}>
-                {body}
-              </Link>
-            ) : (
+            return (
               <Link key={m.id} to="/learn/$module" params={{ module: m.slug }} className={cls}>
                 {body}
               </Link>

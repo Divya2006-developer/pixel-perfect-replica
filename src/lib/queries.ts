@@ -145,7 +145,11 @@ export const bookmarksQuery = () =>
 export const settingsQuery = () =>
   queryOptions({
     queryKey: ["settings"],
-    queryFn: async () => unwrap(await supabase.from("user_settings").select("*").maybeSingle()),
+    queryFn: async (): Promise<UserSettings | null> => {
+      const { data, error } = await supabase.from("user_settings").select("*").maybeSingle();
+      if (error) throw new Error(error.message);
+      return data;
+    },
   });
 
 export const isAdminQuery = (userId: string) =>
@@ -174,7 +178,9 @@ export const quizAttemptQuery = (id: string) =>
   queryOptions({
     queryKey: ["quiz-attempt", id],
     queryFn: async () => {
-      const attempt = unwrap(await supabase.from("quiz_attempts").select("*").eq("id", id).maybeSingle());
+      const found = await supabase.from("quiz_attempts").select("*").eq("id", id).maybeSingle();
+      if (found.error) throw new Error(found.error.message);
+      const attempt: QuizAttempt | null = found.data;
       if (!attempt) return null;
       const rows = unwrap(await supabase.from("practice_questions").select("*").in("id", attempt.question_ids));
       const byId = new Map(rows.map((r) => [r.id, toQuestion(r)]));
@@ -202,7 +208,9 @@ export const codingProblemQuery = (slug: string) =>
   queryOptions({
     queryKey: ["coding-problem", slug],
     queryFn: async () => {
-      const problem = unwrap(await supabase.from("coding_problems").select("*").eq("slug", slug).maybeSingle());
+      const found = await supabase.from("coding_problems").select("*").eq("slug", slug).maybeSingle();
+      if (found.error) throw new Error(found.error.message);
+      const problem: CodingProblem | null = found.data;
       if (!problem) return null;
       const samples = unwrap(
         await supabase.from("coding_tests").select("*").eq("problem_id", problem.id).eq("is_sample", true).order("sort_order"),

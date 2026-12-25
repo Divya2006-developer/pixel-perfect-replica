@@ -2,26 +2,9 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SignOutButton } from "@lovable.dev/lovable-auth-js";
-import {
-  BarChart3,
-  Bookmark,
-  Code2,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Moon,
-  NotebookPen,
-  Search,
-  Settings,
-  ShieldCheck,
-  Sun,
-  Timer,
-  WifiOff,
-  Wifi,
-  type LucideIcon,
-} from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, Moon, Sun, Wifi, WifiOff, type LucideIcon } from "lucide-react";
 import { lovable } from "@/integrations/lovable-client";
-import { isAdminQuery, modulesQuery } from "@/lib/queries";
+import { modulesQuery } from "@/lib/queries";
 import { moduleIcon } from "@/lib/hub";
 import { useTheme } from "@/hooks/use-theme";
 import { useOnline } from "@/hooks/use-online";
@@ -46,9 +29,7 @@ const itemClass =
 const activeClass = "bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_3px_0_0_var(--sidebar-primary)]";
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const { data: session } = lovable.auth.useSession();
   const { data: modules } = useQuery(modulesQuery());
-  const { data: isAdmin } = useQuery({ ...isAdminQuery(session?.user.id ?? ""), enabled: !!session });
   const row = (to: string, label: string, Icon: LucideIcon) => (
     <Link key={to} to={to} className={itemClass} activeProps={{ className: activeClass }} onClick={onNavigate}>
       <Icon className="size-4 shrink-0" />
@@ -58,13 +39,10 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-0.5" aria-label="Main">
       {row("/dashboard", "Dashboard", LayoutDashboard)}
-      {row("/quiz", "Daily quiz", Timer)}
       <p className="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/50">Learn</p>
       {(modules ?? []).map((m) => {
         const Icon = moduleIcon(m.icon);
-        return m.slug === "coding" ? (
-          row("/coding", m.title, Icon)
-        ) : (
+        return (
           <Link
             key={m.id}
             to="/learn/$module"
@@ -78,12 +56,6 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           </Link>
         );
       })}
-      <p className="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/50">Track</p>
-      {row("/progress", "Progress", BarChart3)}
-      {row("/bookmarks", "Bookmarks", Bookmark)}
-      {row("/notes", "Notes", NotebookPen)}
-      {row("/settings", "Settings", Settings)}
-      {isAdmin ? row("/admin", "Manage content", ShieldCheck) : null}
     </nav>
   );
 }
@@ -150,13 +122,7 @@ function TopBar() {
             </SheetContent>
           </Sheet>
         </div>
-        <Link
-          to="/search"
-          className="flex h-9 min-w-0 items-center gap-2 rounded-full border bg-card px-3.5 text-sm text-muted-foreground transition-colors hover:border-ring lg:col-span-2 lg:max-w-md"
-        >
-          <Search className="size-4 shrink-0" />
-          <span className="truncate">Search topics, questions, problems</span>
-        </Link>
+        <span className="min-w-0 truncate text-sm font-bold lg:col-span-2">Placement Hub</span>
         <div className="flex items-center gap-1">
           <span
             className={cn(
@@ -182,35 +148,6 @@ function TopBar() {
   );
 }
 
-const bottomItems: { to: string; label: string; icon: LucideIcon }[] = [
-  { to: "/dashboard", label: "Home", icon: LayoutDashboard },
-  { to: "/quiz", label: "Quiz", icon: Timer },
-  { to: "/coding", label: "Coding", icon: Code2 },
-  { to: "/progress", label: "Progress", icon: BarChart3 },
-  { to: "/bookmarks", label: "Saved", icon: Bookmark },
-];
-
-function BottomNav() {
-  return (
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t bg-card/95 backdrop-blur-md lg:hidden" aria-label="Quick">
-      <div className="mx-auto grid max-w-md grid-cols-5">
-        {bottomItems.map(({ to, label, icon: Icon }) => (
-          <Link
-            key={to}
-            to={to}
-            className="flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium text-muted-foreground"
-            activeProps={{ className: "text-primary [&_span.dot]:opacity-100" }}
-          >
-            <Icon className="size-5" />
-            {label}
-            <span className="dot h-1 w-5 rounded-full bg-violet opacity-0" />
-          </Link>
-        ))}
-      </div>
-    </nav>
-  );
-}
-
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-dvh bg-background">
@@ -227,9 +164,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
       <div className="lg:pl-64">
         <TopBar />
-        <main className="mx-auto max-w-6xl px-3 pt-5 pb-28 sm:px-6 sm:pt-7 lg:pb-12">{children}</main>
+        <main className="mx-auto max-w-6xl px-3 pt-5 pb-12 sm:px-6 sm:pt-7">{children}</main>
       </div>
-      <BottomNav />
     </div>
   );
 }
