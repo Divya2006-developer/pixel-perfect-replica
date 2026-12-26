@@ -118,3 +118,16 @@ export function buildQuizReport(
     recommended: weakest,
   };
 }
+
+export interface ScoredAttempt {
+  quiz_date: string;
+  total: number;
+  correct: number;
+}
+
+/** Average score (0-100) of the quizzes taken from `fromDay` to `toDay` inclusive; null when there are none. */
+export function averageScore(attempts: ScoredAttempt[], fromDay: string, toDay: string): number | null {
+  const inRange = attempts.filter((a) => a.total > 0 && a.quiz_date >= fromDay && a.quiz_date <= toDay);
+  if (inRange.length === 0) return null;
+  return Math.round(inRange.reduce((sum, a) => sum + (a.correct / a.total) * 100, 0) / inRange.length);
+}

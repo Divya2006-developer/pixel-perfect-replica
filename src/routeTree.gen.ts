@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedLearnModuleRouteImport } from './routes/_authenticated/learn.$module'
+import { Route as AuthenticatedQuizIndexRouteImport } from './routes/_authenticated/quiz.index'
+import { Route as AuthenticatedQuizIdRouteImport } from './routes/_authenticated/quiz.$id'
 import { Route as AuthenticatedTopicSlugRouteImport } from './routes/_authenticated/topic.$slug'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
@@ -36,6 +38,16 @@ const AuthenticatedLearnModuleRoute =
     path: '/learn/$module',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedQuizIndexRoute = AuthenticatedQuizIndexRouteImport.update({
+  id: '/quiz/',
+  path: '/quiz/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedQuizIdRoute = AuthenticatedQuizIdRouteImport.update({
+  id: '/quiz/$id',
+  path: '/quiz/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTopicSlugRoute = AuthenticatedTopicSlugRouteImport.update({
   id: '/topic/$slug',
   path: '/topic/$slug',
@@ -51,15 +63,19 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/learn/$module': typeof AuthenticatedLearnModuleRoute
+  '/quiz/$id': typeof AuthenticatedQuizIdRoute
   '/topic/$slug': typeof AuthenticatedTopicSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/quiz/': typeof AuthenticatedQuizIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/learn/$module': typeof AuthenticatedLearnModuleRoute
+  '/quiz/$id': typeof AuthenticatedQuizIdRoute
   '/topic/$slug': typeof AuthenticatedTopicSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/quiz': typeof AuthenticatedQuizIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -67,23 +83,40 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/learn/$module': typeof AuthenticatedLearnModuleRoute
+  '/_authenticated/quiz/$id': typeof AuthenticatedQuizIdRoute
   '/_authenticated/topic/$slug': typeof AuthenticatedTopicSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_authenticated/quiz/': typeof AuthenticatedQuizIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/dashboard' | '/learn/$module' | '/topic/$slug' | '/api/auth/$'
+    | '/'
+    | '/dashboard'
+    | '/learn/$module'
+    | '/quiz/$id'
+    | '/topic/$slug'
+    | '/api/auth/$'
+    | '/quiz/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/learn/$module' | '/topic/$slug' | '/api/auth/$'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/learn/$module'
+    | '/quiz/$id'
+    | '/topic/$slug'
+    | '/api/auth/$'
+    | '/quiz'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/_authenticated/dashboard'
     | '/_authenticated/learn/$module'
+    | '/_authenticated/quiz/$id'
     | '/_authenticated/topic/$slug'
     | '/api/auth/$'
+    | '/_authenticated/quiz/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -122,6 +155,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedLearnModuleRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/quiz/': {
+      id: '/_authenticated/quiz/'
+      path: '/quiz'
+      fullPath: '/quiz/'
+      preLoaderRoute: typeof AuthenticatedQuizIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/quiz/$id': {
+      id: '/_authenticated/quiz/$id'
+      path: '/quiz/$id'
+      fullPath: '/quiz/$id'
+      preLoaderRoute: typeof AuthenticatedQuizIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/topic/$slug': {
       id: '/_authenticated/topic/$slug'
       path: '/topic/$slug'
@@ -142,13 +189,17 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedLearnModuleRoute: typeof AuthenticatedLearnModuleRoute
+  AuthenticatedQuizIdRoute: typeof AuthenticatedQuizIdRoute
   AuthenticatedTopicSlugRoute: typeof AuthenticatedTopicSlugRoute
+  AuthenticatedQuizIndexRoute: typeof AuthenticatedQuizIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedLearnModuleRoute: AuthenticatedLearnModuleRoute,
+  AuthenticatedQuizIdRoute: AuthenticatedQuizIdRoute,
   AuthenticatedTopicSlugRoute: AuthenticatedTopicSlugRoute,
+  AuthenticatedQuizIndexRoute: AuthenticatedQuizIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

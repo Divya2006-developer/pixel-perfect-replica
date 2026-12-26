@@ -91,6 +91,11 @@ function Dashboard() {
                 : "Pick a module below and begin your first topic."}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
+              <Button asChild variant="outline" className="rounded-full border-navy-foreground/30 bg-navy-foreground/10 text-navy-foreground hover:bg-navy-foreground/20 hover:text-navy-foreground">
+                <Link to="/quiz">
+                  <Timer /> Today's quiz
+                </Link>
+              </Button>
               {priorities[0] ? (
                 <Button asChild variant="outline" className="rounded-full border-navy-foreground/30 bg-navy-foreground/10 text-navy-foreground hover:bg-navy-foreground/20 hover:text-navy-foreground">
                   <Link to="/topic/$slug" params={{ slug: priorities[0].topic.slug }}>

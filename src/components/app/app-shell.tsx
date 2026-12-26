@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { SignOutButton } from "@lovable.dev/lovable-auth-js";
-import { LayoutDashboard, LogOut, Menu, Moon, Sun, Wifi, WifiOff, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, Moon, Sun, Timer, Wifi, WifiOff, type LucideIcon } from "lucide-react";
 import { lovable } from "@/integrations/lovable-client";
 import { modulesQuery } from "@/lib/queries";
 import { moduleIcon } from "@/lib/hub";
@@ -39,6 +39,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav className="flex flex-col gap-0.5" aria-label="Main">
       {row("/dashboard", "Dashboard", LayoutDashboard)}
+      {row("/quiz", "Daily quiz", Timer)}
       <p className="mt-4 mb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-foreground/50">Learn</p>
       {(modules ?? []).map((m) => {
         const Icon = moduleIcon(m.icon);

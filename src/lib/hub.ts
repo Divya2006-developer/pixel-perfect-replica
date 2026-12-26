@@ -98,3 +98,10 @@ export const CONCEPT_KIND_LABELS: Record<string, string> = {
 export function conceptLabel(kind: string): string {
   return CONCEPT_KIND_LABELS[kind] ?? titleCase(kind);
 }
+
+/** The day `n` days after (or before, when negative) a YYYY-MM-DD day. */
+export function addDays(day: string, n: number): string {
+  const date = new Date(`${day}T00:00:00`);
+  date.setDate(date.getDate() + n);
+  return localDay(date);
+}
