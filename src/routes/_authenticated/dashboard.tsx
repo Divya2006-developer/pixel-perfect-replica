@@ -13,6 +13,7 @@ import {
   Plus,
   Sparkles,
   Target,
+  Timer,
   Trash2,
   TrendingDown,
 } from "lucide-react";
