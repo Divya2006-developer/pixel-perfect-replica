@@ -6,6 +6,7 @@ import {
   ArrowRight,
   CalendarCheck,
   CheckCircle2,
+  Code2,
   Clock,
   Flame,
   History,
@@ -95,6 +96,11 @@ function Dashboard() {
               <Button asChild variant="outline" className="rounded-full border-navy-foreground/30 bg-navy-foreground/10 text-navy-foreground hover:bg-navy-foreground/20 hover:text-navy-foreground">
                 <Link to="/quiz">
                   <Timer /> Today's quiz
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-full border-navy-foreground/30 bg-navy-foreground/10 text-navy-foreground hover:bg-navy-foreground/20 hover:text-navy-foreground">
+                <Link to="/coding">
+                  <Code2 /> Coding practice
                 </Link>
               </Button>
               {priorities[0] ? (

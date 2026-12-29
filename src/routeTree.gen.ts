@@ -12,6 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedProgressRouteImport } from './routes/_authenticated/progress'
+import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
+import { Route as AuthenticatedSavedRouteImport } from './routes/_authenticated/saved'
+import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
+import { Route as AuthenticatedCodingIndexRouteImport } from './routes/_authenticated/coding.index'
+import { Route as AuthenticatedCodingSlugRouteImport } from './routes/_authenticated/coding.$slug'
 import { Route as AuthenticatedLearnModuleRouteImport } from './routes/_authenticated/learn.$module'
 import { Route as AuthenticatedQuizIndexRouteImport } from './routes/_authenticated/quiz.index'
 import { Route as AuthenticatedQuizIdRouteImport } from './routes/_authenticated/quiz.$id'
@@ -30,6 +36,37 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProgressRoute = AuthenticatedProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSavedRoute = AuthenticatedSavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSearchRoute = AuthenticatedSearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCodingIndexRoute =
+  AuthenticatedCodingIndexRouteImport.update({
+    id: '/coding/',
+    path: '/coding/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCodingSlugRoute = AuthenticatedCodingSlugRouteImport.update({
+  id: '/coding/$slug',
+  path: '/coding/$slug',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedLearnModuleRoute =
@@ -62,19 +99,31 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/progress': typeof AuthenticatedProgressRoute
+  '/projects': typeof AuthenticatedProjectsRoute
+  '/saved': typeof AuthenticatedSavedRoute
+  '/search': typeof AuthenticatedSearchRoute
+  '/coding/$slug': typeof AuthenticatedCodingSlugRoute
   '/learn/$module': typeof AuthenticatedLearnModuleRoute
   '/quiz/$id': typeof AuthenticatedQuizIdRoute
   '/topic/$slug': typeof AuthenticatedTopicSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/coding/': typeof AuthenticatedCodingIndexRoute
   '/quiz/': typeof AuthenticatedQuizIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/progress': typeof AuthenticatedProgressRoute
+  '/projects': typeof AuthenticatedProjectsRoute
+  '/saved': typeof AuthenticatedSavedRoute
+  '/search': typeof AuthenticatedSearchRoute
+  '/coding/$slug': typeof AuthenticatedCodingSlugRoute
   '/learn/$module': typeof AuthenticatedLearnModuleRoute
   '/quiz/$id': typeof AuthenticatedQuizIdRoute
   '/topic/$slug': typeof AuthenticatedTopicSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/coding': typeof AuthenticatedCodingIndexRoute
   '/quiz': typeof AuthenticatedQuizIndexRoute
 }
 export interface FileRoutesById {
@@ -82,10 +131,16 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/progress': typeof AuthenticatedProgressRoute
+  '/_authenticated/projects': typeof AuthenticatedProjectsRoute
+  '/_authenticated/saved': typeof AuthenticatedSavedRoute
+  '/_authenticated/search': typeof AuthenticatedSearchRoute
+  '/_authenticated/coding/$slug': typeof AuthenticatedCodingSlugRoute
   '/_authenticated/learn/$module': typeof AuthenticatedLearnModuleRoute
   '/_authenticated/quiz/$id': typeof AuthenticatedQuizIdRoute
   '/_authenticated/topic/$slug': typeof AuthenticatedTopicSlugRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_authenticated/coding/': typeof AuthenticatedCodingIndexRoute
   '/_authenticated/quiz/': typeof AuthenticatedQuizIndexRoute
 }
 export interface FileRouteTypes {
@@ -93,29 +148,47 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/progress'
+    | '/projects'
+    | '/saved'
+    | '/search'
+    | '/coding/$slug'
     | '/learn/$module'
     | '/quiz/$id'
     | '/topic/$slug'
     | '/api/auth/$'
+    | '/coding/'
     | '/quiz/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/dashboard'
+    | '/progress'
+    | '/projects'
+    | '/saved'
+    | '/search'
+    | '/coding/$slug'
     | '/learn/$module'
     | '/quiz/$id'
     | '/topic/$slug'
     | '/api/auth/$'
+    | '/coding'
     | '/quiz'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/_authenticated/dashboard'
+    | '/_authenticated/progress'
+    | '/_authenticated/projects'
+    | '/_authenticated/saved'
+    | '/_authenticated/search'
+    | '/_authenticated/coding/$slug'
     | '/_authenticated/learn/$module'
     | '/_authenticated/quiz/$id'
     | '/_authenticated/topic/$slug'
     | '/api/auth/$'
+    | '/_authenticated/coding/'
     | '/_authenticated/quiz/'
   fileRoutesById: FileRoutesById
 }
@@ -146,6 +219,48 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/progress': {
+      id: '/_authenticated/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof AuthenticatedProgressRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/projects': {
+      id: '/_authenticated/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof AuthenticatedProjectsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/saved': {
+      id: '/_authenticated/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof AuthenticatedSavedRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/search': {
+      id: '/_authenticated/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof AuthenticatedSearchRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coding/': {
+      id: '/_authenticated/coding/'
+      path: '/coding'
+      fullPath: '/coding/'
+      preLoaderRoute: typeof AuthenticatedCodingIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/coding/$slug': {
+      id: '/_authenticated/coding/$slug'
+      path: '/coding/$slug'
+      fullPath: '/coding/$slug'
+      preLoaderRoute: typeof AuthenticatedCodingSlugRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/learn/$module': {
@@ -188,17 +303,29 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedProgressRoute: typeof AuthenticatedProgressRoute
+  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
+  AuthenticatedSavedRoute: typeof AuthenticatedSavedRoute
+  AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
+  AuthenticatedCodingSlugRoute: typeof AuthenticatedCodingSlugRoute
   AuthenticatedLearnModuleRoute: typeof AuthenticatedLearnModuleRoute
   AuthenticatedQuizIdRoute: typeof AuthenticatedQuizIdRoute
   AuthenticatedTopicSlugRoute: typeof AuthenticatedTopicSlugRoute
+  AuthenticatedCodingIndexRoute: typeof AuthenticatedCodingIndexRoute
   AuthenticatedQuizIndexRoute: typeof AuthenticatedQuizIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedProgressRoute: AuthenticatedProgressRoute,
+  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
+  AuthenticatedSavedRoute: AuthenticatedSavedRoute,
+  AuthenticatedSearchRoute: AuthenticatedSearchRoute,
+  AuthenticatedCodingSlugRoute: AuthenticatedCodingSlugRoute,
   AuthenticatedLearnModuleRoute: AuthenticatedLearnModuleRoute,
   AuthenticatedQuizIdRoute: AuthenticatedQuizIdRoute,
   AuthenticatedTopicSlugRoute: AuthenticatedTopicSlugRoute,
+  AuthenticatedCodingIndexRoute: AuthenticatedCodingIndexRoute,
   AuthenticatedQuizIndexRoute: AuthenticatedQuizIndexRoute,
 }
 
